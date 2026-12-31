@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mar's Cafe — Artisan Coffee & Fresh Pastries</title>
+  <meta name="description" content="View and order small-batch specialty coffee and freshly baked pastries from Mar's Cafe." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23B8502C'/%3E%3Cpath d='M10 19a6 6 0 0 1 12 0' fill='none' stroke='%23FAF6F1' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='11' r='2.5' fill='%23FAF6F1'/%3E%3Cline x1='8' y1='22.5' x2='24' y2='22.5' stroke='%23FAF6F1' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Subtle announcement ribbon -->
+  <div class="announcement-bar" role="region" aria-label="Cafe promotion">
+    <span>Roasted daily in small batches &bull; Use code <strong>MARS10</strong> for 10% off your order</span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Mar's Cafe Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="17" fill="#B8502C"/>
+            <path d="M10.5 21.5a7.5 7.5 0 0 1 15 0" stroke="#FAF6F1" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="18" cy="12" r="2.75" fill="#FAF6F1"/>
+            <line x1="8.5" y1="24.5" x2="27.5" y2="24.5" stroke="#FAF6F1" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Mar's Cafe</span>
+          <span class="brand-tagline">Coffee &amp; Bakehouse</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#menu" class="nav-link active" data-nav="menu">Menu</a>
+        <a href="#pairings" class="nav-link" data-nav="pairings">Pairings</a>
+        <a href="#story" class="nav-link" data-nav="story">Our Story</a>
+        <button type="button" class="nav-link nav-btn" id="open-orders-btn" data-nav="orders">
+          Orders
+          <span class="nav-badge" id="orders-badge" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="header-favorites-btn" aria-label="View saved favorites" title="Saved Favorites">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="icon-badge" id="fav-badge" hidden>0</span>
+        </button>
+
+        <button type="button" class="cart-btn" id="open-cart-btn" aria-label="Open order bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-btn-label">Bag</span>
+          <span class="cart-count" id="cart-count">0</span>
+          <span class="cart-total-preview" id="cart-total-preview">$0.00</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Welcome to Mar's Cafe">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Open today &bull; 7:00 AM &ndash; 6:00 PM
+          </div>
+          <h1 class="hero-title">
+            Warm mornings, <em>small-batch</em> coffee &amp; golden pastries.
+          </h1>
+          <p class="hero-subtitle">
+            Browse our seasonal espresso bar and laminated French bakehouse, customize every cup to your taste, and order ahead for pickup, table service, or local delivery.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#menu" class="btn btn-primary btn-lg">Explore the Menu</a>
+            <button type="button" class="btn btn-secondary btn-lg" id="hero-quick-order">
+              Order Signature Cappuccino
+            </button>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>Prep Time</dt>
+              <dd>8&ndash;12 min</dd>
+            </div>
+            <div>
+              <dt>Baked Fresh</dt>
+              <dd>5:00 AM Daily</dd>
+            </div>
+            <div>
+              <dt>Rating</dt>
+              <dd>4.9 <span class="star" aria-hidden="true">&#9733;</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-mosaic">
+            <img src="images/cappuccino.jpg" alt="Vanilla Bean Cappuccino with silky microfoam in a ceramic cup" class="mosaic-img mosaic-main" />
+            <div class="mosaic-side">
+              <img src="images/croissant.jpg" alt="Golden flaky French butter croissant showing honeycomb layers" class="mosaic-img mosaic-sub" />
+              <img src="images/matcha-espresso.jpg" alt="Layered iced Uji matcha espresso fusion" class="mosaic-img mosaic-sub" />
+            </div>
+            <div class="hero-float-card">
+              <span class="float-label">House Favorite</span>
+              <div class="float-title">Vanilla Bean Cappuccino</div>
+              <div class="float-meta">Madagascar vanilla &bull; Oat or Whole</div>
+              <button type="button" class="float-action" id="hero-card-add" data-item-id="cappuccino">
+                Customize &amp; Order &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Pairings Strip -->
+    <section class="pairings-section" id="pairings">
+      <div class="container">
+        <div class="section-header compact">
+          <div>
+            <span class="eyebrow">Thoughtfully Paired</span>
+            <h2 class="section-title">Morning Bundles &amp; Savings</h2>
+          </div>
+          <p class="section-note">Skip the guesswork with our cafe team's favorite coffee-and-pastry duos.</p>
+        </div>
+        <div class="pairings-grid" id="pairings-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Crafted to Order</span>
+            <h2 class="section-title">The Menu</h2>
+          </div>
+          <div class="menu-search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              type="search"
+              id="menu-search"
+              class="menu-search"
+              placeholder="Search lattes, matcha, croissant, chocolate..."
+              aria-label="Search menu items"
+              autocomplete="off"
+            />
+            <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>&times;</button>
+          </div>
+        </div>
+
+        <!-- Category Tabs & Controls -->
+        <div class="menu-controls">
+          <div class="category-tabs" role="tablist" aria-label="Menu categories">
+            <button type="button" class="cat-tab active" role="tab" aria-selected="true" data-category="all">
+              All Menu <span class="tab-count" id="count-all">7</span>
+            </button>
+            <button type="button" class="cat-tab" role="tab" aria-selected="false" data-category="coffee">
+              Coffee &amp; Espresso <span class="tab-count" id="count-coffee">3</span>
+            </button>
+            <button type="button" class="cat-tab" role="tab" aria-selected="false" data-category="pastries">
+              Pastries <span class="tab-count" id="count-pastries">4</span>
+            </button>
+            <button type="button" class="cat-tab" role="tab" aria-selected="false" data-category="saved">
+              Saved <span class="tab-count" id="count-saved">0</span>
+            </button>
+          </div>
+
+          <div class="sort-wrap">
+            <label for="menu-sort" class="sr-only">Sort menu</label>
+            <select id="menu-sort" class="sort-select" aria-label="Sort menu">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name">Alphabetical</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="filter-chips" role="group" aria-label="Filter by attribute">
+          <button type="button" class="chip" data-filter="popular">Popular</button>
+          <button type="button" class="chip" data-filter="signature">Signature</button>
+          <button type="button" class="chip" data-filter="iced">Iced</button>
+          <button type="button" class="chip" data-filter="new">New</button>
+          <button type="button" class="chip" data-filter="gluten-free">Gluten-Free</button>
+          <button type="button" class="chip-reset" id="reset-filters-btn" hidden>Clear filters</button>
+        </div>
+
+        <!-- Result Count -->
+        <p class="results-meta" id="results-meta" aria-live="polite"></p>
+
+        <!-- Menu Grid -->
+        <div class="menu-grid" id="menu-grid"></div>
+
+        <!-- Empty Search State -->
+        <div class="empty-state" id="menu-empty" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+              <line x1="6" y1="2" x2="6" y2="4"/>
+              <line x1="10" y1="2" x2="10" y2="4"/>
+              <line x1="14" y1="2" x2="14" y2="4"/>
+            </svg>
+          </div>
+          <h3 id="empty-title">No menu items match your search</h3>
+          <p id="empty-desc">Try clearing your filters or searching for espresso, latte, croissant, or tart.</p>
+          <button type="button" class="btn btn-secondary" id="empty-reset-btn">View Full Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story-section" id="story">
+      <div class="container story-grid">
+        <div class="story-visual">
+          <div class="story-collage">
+            <img src="images/cold-brew.jpg" alt="Salted caramel cold brew over crystal ice" class="story-img story-img-a" loading="lazy" />
+            <img src="images/pain-au-chocolat.jpg" alt="Golden laminated pain au chocolat with dark chocolate" class="story-img story-img-b" loading="lazy" />
+          </div>
+        </div>
+        <div class="story-content">
+          <span class="eyebrow">Our Craft</span>
+          <h2 class="section-title">A neighborhood roastery baked around unhurried mornings.</h2>
+          <p>
+            Mar's Cafe began with a simple promise: roast single-origin beans in micro-batches each week and fold cultured French butter into dough long before sunrise. Every terracotta cup and warm pastry box leaves our counter crafted precisely the way you ordered it.
+          </p>
+          <div class="story-pillars">
+            <div class="pillar">
+              <strong>Direct-Trade Beans</strong>
+              <span>Seasonal harvests from Ethiopia, Colombia, and Guatemala roasted light-to-medium.</span>
+            </div>
+            <div class="pillar">
+              <strong>72-Hour Lamination</strong>
+              <span>Slow cold-fermented pastry dough for airy honeycomb layers and a caramelized shatter.</span>
+            </div>
+            <div class="pillar">
+              <strong>House-Made Syrups</strong>
+              <span>Real Madagascar vanilla bean, Ceylon cinnamon, wildflower honey, and sea-salted caramel.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="17" fill="#B8502C"/>
+              <path d="M10.5 21.5a7.5 7.5 0 0 1 15 0" stroke="#FAF6F1" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="18" cy="12" r="2.75" fill="#FAF6F1"/>
+              <line x1="8.5" y1="24.5" x2="27.5" y2="24.5" stroke="#FAF6F1" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name light">Mar's Cafe</span>
+            <span class="brand-tagline light">Coffee &amp; Bakehouse</span>
+          </span>
+        </div>
+        <p class="footer-copy">Small-batch espresso bar &amp; artisanal morning bakery crafted with care.</p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Visit Us</h3>
+        <p class="footer-info">248 Terracotta Lane<br/>Roastery District<br/>hello@marscafe.co</p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Hours</h3>
+        <p class="footer-info">Mon &ndash; Fri: 7:00 AM &ndash; 6:00 PM<br/>Sat &ndash; Sun: 7:30 AM &ndash; 6:30 PM</p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#menu">Full Menu</a></li>
+          <li><a href="#pairings">Morning Bundles</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><button type="button" class="link-plain" id="footer-orders-btn">Track My Orders</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Mar's Cafe. All rights reserved.</span>
+      <span class="demo-note">Interactive demo ordering app &mdash; orders are stored locally in your browser.</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Floating Bag Bar -->
+  <button type="button" class="mobile-bag-bar" id="mobile-bag-bar" hidden aria-label="View your order bag">
+    <span class="mobile-bag-left">
+      <span class="mobile-bag-count" id="mobile-bag-count">0</span>
+      <span>View Order Bag</span>
+    </span>
+    <span class="mobile-bag-total" id="mobile-bag-total">$0.00</span>
+  </button>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- Item Customization Modal -->
+  <div class="modal" id="item-modal" role="dialog" aria-modal="true" aria-labelledby="modal-item-name" hidden>
+    <button type="button" class="modal-close" id="close-item-modal" aria-label="Close customization dialog">&times;</button>
+    <div class="item-modal-layout">
+      <div class="item-modal-media">
+        <img src="" alt="" id="modal-item-image" />
+        <div class="modal-badges" id="modal-item-badges"></div>
+      </div>
+      <div class="item-modal-body">
+        <div class="modal-header-block">
+          <span class="modal-category" id="modal-item-category"></span>
+          <h2 id="modal-item-name"></h2>
+          <p class="modal-description" id="modal-item-desc"></p>
+          <div class="modal-meta-row" id="modal-item-meta"></div>
+        </div>
+
+        <form id="customize-form" class="customize-form">
+          <div id="customize-options"></div>
+
+          <div class="option-group">
+            <label for="special-notes" class="option-label">Special Instructions <span class="opt-hint">Optional</span></label>
+            <textarea
+              id="special-notes"
+              class="notes-input"
+              rows="2"
+              maxlength="160"
+              placeholder="e.g., Extra hot, light foam, cut pastry in half, allergy note..."
+            ></textarea>
+          </div>
+
+          <div class="modal-footer-bar">
+            <div class="qty-stepper" aria-label="Quantity">
+              <button type="button" class="qty-btn" id="modal-qty-minus" aria-label="Decrease quantity">&minus;</button>
+              <span class="qty-value" id="modal-qty-value">1</span>
+              <button type="button" class="qty-btn" id="modal-qty-plus" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="submit" class="btn btn-primary btn-add-modal" id="modal-add-btn">
+              Add to Bag &bull; $0.00
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <aside class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2 id="cart-drawer-title">Your Order Bag</h2>
+        <span class="drawer-subtitle" id="cart-drawer-subtitle">0 items</span>
+      </div>
+      <button type="button" class="modal-close static" id="close-cart-btn" aria-label="Close order bag">&times;</button>
+    </div>
+
+    <div class="drawer-scroll" id="cart-drawer-scroll">
+      <!-- Fulfillment Toggle -->
+      <div class="fulfillment-toggle" role="group" aria-label="Order fulfillment method">
+        <button type="button" class="fulfill-btn active" data-mode="pickup">Pickup</button>
+        <button type="button" class="fulfill-btn" data-mode="dine-in">Dine-In</button>
+        <button type="button" class="fulfill-btn" data-mode="delivery">Delivery</button>
+      </div>
+
+      <!-- Empty Cart View -->
+      <div class="cart-empty" id="cart-empty">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </div>
+        <h3>Your bag is empty</h3>
+        <p>Add a freshly pulled espresso or warm butter croissant to get started.</p>
+        <button type="button" class="btn btn-primary" id="browse-menu-from-cart">Browse Menu</button>
+      </div>
+
+      <!-- Cart Items -->
+      <div class="cart-items" id="cart-items"></div>
+
+      <!-- Smart Upsell -->
+      <div class="cart-upsell" id="cart-upsell" hidden>
+        <div class="upsell-header">Pair it with</div>
+        <div class="upsell-list" id="upsell-list"></div>
+      </div>
+
+      <!-- Promo & Tip Controls -->
+      <div class="cart-extras" id="cart-extras" hidden>
+        <div class="promo-row">
+          <input type="text" id="promo-input" class="promo-input" placeholder="Promo code (e.g. MARS10)" aria-label="Promo code" />
+          <button type="button" class="btn btn-secondary btn-sm" id="apply-promo-btn">Apply</button>
+        </div>
+        <div class="promo-feedback" id="promo-feedback" aria-live="polite"></div>
+
+        <div class="tip-section">
+          <div class="tip-header">
+            <span>Barista Tip</span>
+            <span class="tip-amount" id="tip-display">$0.00</span>
+          </div>
+          <div class="tip-buttons" role="group" aria-label="Tip percentage">
+            <button type="button" class="tip-btn" data-tip="0">None</button>
+            <button type="button" class="tip-btn active" data-tip="0.15">15%</button>
+            <button type="button" class="tip-btn" data-tip="0.18">18%</button>
+            <button type="button" class="tip-btn" data-tip="0.20">20%</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-footer" id="cart-footer" hidden>
+      <div class="summary-rows" id="cart-summary-rows"></div>
+      <div class="cart-footer-actions">
+        <button type="button" class="btn btn-primary btn-lg btn-block" id="proceed-checkout-btn">
+          Checkout &bull; $0.00
+        </button>
+        <button type="button" class="clear-bag-btn" id="clear-bag-btn">Clear bag</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal modal-md" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden>
+    <div class="modal-top-bar">
+      <div>
+        <span class="eyebrow">Almost Yours</span>
+        <h2 id="checkout-title">Complete Your Order</h2>
+      </div>
+      <button type="button" class="modal-close static" id="close-checkout-modal" aria-label="Close checkout">&times;</button>
+    </div>
+
+    <form id="checkout-form" class="checkout-form" novalidate>
+      <div class="checkout-section">
+        <h3 class="checkout-heading">1. Contact &amp; Timing</h3>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="cust-name">Your Name <span class="req">*</span></label>
+            <input type="text" id="cust-name" required placeholder="Alex Rivera" />
+          </div>
+          <div class="form-field">
+            <label for="cust-phone">Phone or Email <span class="req">*</span></label>
+            <input type="text" id="cust-phone" required placeholder="alex@example.com" />
+          </div>
+        </div>
+
+        <div class="form-field" id="dinein-field" hidden>
+          <label for="table-number">Table Number <span class="req">*</span></label>
+          <input type="text" id="table-number" placeholder="e.g., Table 4 (Window)" />
+        </div>
+
+        <div class="form-field" id="delivery-field" hidden>
+          <label for="delivery-address">Delivery Address <span class="req">*</span></label>
+          <input type="text" id="delivery-address" placeholder="Street address, apt/suite" />
+        </div>
+
+        <div class="form-field">
+          <label for="pickup-time">When would you like it?</label>
+          <select id="pickup-time" class="select-input">
+            <option value="ASAP (~8–12 min)">ASAP (~8&ndash;12 min)</option>
+            <option value="In 20 minutes">In 20 minutes</option>
+            <option value="In 30 minutes">In 30 minutes</option>
+            <option value="In 45 minutes">In 45 minutes</option>
+            <option value="In 1 hour">In 1 hour</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="checkout-section">
+        <h3 class="checkout-heading">2. Payment Method <span class="demo-pill">Simulated</span></h3>
+        <div class="payment-options" role="radiogroup" aria-label="Payment method">
+          <label class="payment-option selected">
+            <input type="radio" name="payment" value="Apple Pay" checked />
+            <span class="pay-label">Apple Pay / Wallet</span>
+            <span class="pay-hint">Fast express</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="Card •••• 4242" />
+            <span class="pay-label">Card ending 4242</span>
+            <span class="pay-hint">Saved demo card</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="Pay at Counter" />
+            <span class="pay-label">Pay at Counter</span>
+            <span class="pay-hint">On pickup</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="checkout-summary-box">
+        <div class="checkout-items-preview" id="checkout-items-preview"></div>
+        <div class="checkout-total-row">
+          <span>Total Due</span>
+          <strong id="checkout-total-due">$0.00</strong>
+        </div>
+      </div>
+
+      <div class="form-error" id="checkout-error" role="alert" hidden></div>
+
+      <div class="checkout-actions">
+        <button type="button" class="btn btn-secondary" id="back-to-cart-btn">&larr; Back to Bag</button>
+        <button type="submit" class="btn btn-primary btn-lg" id="place-order-btn">Place Order</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Orders & Live Tracker Drawer -->
+  <aside class="drawer drawer-wide" id="orders-drawer" role="dialog" aria-modal="true" aria-labelledby="orders-drawer-title" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2 id="orders-drawer-title">Your Orders</h2>
+        <span class="drawer-subtitle">Live status &amp; order history</span>
+      </div>
+      <button type="button" class="modal-close static" id="close-orders-btn" aria-label="Close orders panel">&times;</button>
+    </div>
+
+    <div class="drawer-scroll" id="orders-drawer-body"></div>
+  </aside>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
